@@ -1,0 +1,7 @@
+[流水线通知] {{ action_or_status }}
+项目: {{ project.name }}
+分支: {{ ref }}
+触发: {{ user.name }}
+耗时: {{ duration_format(raw.object_attributes.duration) }}
+阶段: {{ raw.object_attributes.stages | join(', ') }}
+链接: {{ raw.object_attributes.url }}

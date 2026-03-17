@@ -1,0 +1,44 @@
+# GitLab Webhook Notifier 配置文件示例
+# 复制此文件为 config.toml 并修改配置
+
+[server]
+port = 3000
+log_level = "info"       # trace / debug / info / warn / error
+log_dir = "./logs"
+
+# 全局默认配置（可选），适用于所有项目；项目级同名字段优先
+[defaults]
+gitlab_url = "https://gitlab.com"              # 默认 GitLab 实例地址，不填则使用 https://gitlab.com
+notification_path = ".gitlab/notifications"   # 默认通知模板路径
+# 键名为 GitLab 项目的 path_with_namespace（如 mygroup/myproject）
+[projects."mygroup/myproject"]
+token = "your-gitlab-webhook-secret-token"          # 可选，Webhook 验签密钥：填入 GitLab Webhook 设置页的 Secret Token，用于验证请求来源合法；不填则跳过验签
+gitlab_url = "https://gitlab.com"                  # 可选，覆盖 [defaults].gitlab_url
+gitlab_token = "glpat-xxxxxxxxxxxxxxxxxxxx"         # GitLab API 令牌：用于从仓库拉取通知模板文件，需要 read_api 权限
+notification_path = ".gitlab/notifications"         # 可选，覆盖 [defaults].notification_path
+
+# 项目绑定的机器人列表
+# 每个项目可以绑定多个机器人，模板文件名中的 bot 修饰符会匹配对应机器人
+
+[[projects."mygroup/myproject".bots]]
+type = "qywx"                                              # 机器人类型：qywx（企业微信）
+id = "qywxbot_text"                                        # 可选，自定义实例 ID，用于模板 bot_id 级匹配
+name = "CI通知-文本"                                        # 机器人显示名称
+webhook_url = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=your-key-1"
+
+[[projects."mygroup/myproject".bots]]
+type = "qywx"
+id = "qywxbot_md"
+name = "CI通知-Markdown"
+webhook_url = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=your-key-2"
+
+# 可以配置多个项目
+# [projects."another-group/another-project"]
+# token = "another-webhook-secret"
+# gitlab_token = "glpat-yyyyyyyyyyyyyyyyyyyy"
+# # gitlab_url 和 notification_path 不填则继承 [defaults] 的值
+#
+# [[projects."another-group/another-project".bots]]
+# type = "qywx"
+# name = "项目通知"
+# webhook_url = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=your-key-3"

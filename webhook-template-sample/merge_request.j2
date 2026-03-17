@@ -1,0 +1,6 @@
+[MR 通知] {{ action_or_status }} - {{ raw.object_attributes.title }}
+项目: {{ project.name }}
+来源: {{ raw.object_attributes.source_branch }} -> {{ raw.object_attributes.target_branch }}
+作者: {{ user.name }}
+链接: {{ raw.object_attributes.url }}
+创建时间: {{ date_format(raw.object_attributes.created_at, 'YYYY-MM-DD HH:mm') }}

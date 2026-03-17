@@ -1,0 +1,17 @@
+services:
+  gitlab-webhook-notifier:
+    build: .
+    container_name: gitlab-webhook-notifier
+    ports:
+      - "3000:3000"
+    volumes:
+      # 挂载配置文件
+      - ./config.toml:/app/config.toml:ro
+      # 挂载日志目录
+      - ./logs:/app/logs
+    environment:
+      # 二级路径部署（留空则部署在根路径）
+      - BASE_PATH=
+      # 服务端口
+      - PORT=3000
+    restart: unless-stopped

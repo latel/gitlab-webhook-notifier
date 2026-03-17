@@ -1,0 +1,6 @@
+[Job 通知] {{ raw.build_name }} - {{ action_or_status }}
+项目: {{ project.name }}
+分支: {{ ref }}
+阶段: {{ raw.build_stage }}
+耗时: {{ duration_format(raw.build_duration) }}
+触发: {{ user.name }}

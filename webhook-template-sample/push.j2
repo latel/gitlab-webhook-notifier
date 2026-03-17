@@ -1,0 +1,7 @@
+[Push 通知] {{ project.name }}
+分支: {{ ref }}
+推送者: {{ user.name }}
+提交数: {{ raw.total_commits_count }}
+{% for c in raw.commits %}
+- {{ truncate(c.message, 60) }} ({{ c.author.name }})
+{% endfor %}

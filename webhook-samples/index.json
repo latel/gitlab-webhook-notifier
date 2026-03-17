@@ -1,0 +1,20 @@
+{
+  "versions": ["18.10"],
+  "samples": {
+    "18.10": [
+      { "file": "pipeline.success.json", "label": "Pipeline Success", "templateKey": "pipeline" },
+      { "file": "pipeline.failed.json", "label": "Pipeline Failed", "templateKey": "pipeline" },
+      { "file": "pipeline.running.json", "label": "Pipeline Running", "templateKey": "pipeline" },
+      { "file": "job.success.json", "label": "Job Success", "templateKey": "pipeline.job" },
+      { "file": "job.failed.json", "label": "Job Failed", "templateKey": "pipeline.job" },
+      { "file": "push.json", "label": "Push", "templateKey": "push" },
+      { "file": "tag_push.json", "label": "Tag Push", "templateKey": "tag_push" },
+      { "file": "merge_request.open.json", "label": "Merge Request Open", "templateKey": "merge_request" },
+      { "file": "merge_request.merge.json", "label": "Merge Request Merge", "templateKey": "merge_request" },
+      { "file": "merge_request.close.json", "label": "Merge Request Close", "templateKey": "merge_request" },
+      { "file": "issue.open.json", "label": "Issue Open", "templateKey": "issue" },
+      { "file": "issue.close.json", "label": "Issue Close", "templateKey": "issue" },
+      { "file": "note.merge_request.json", "label": "Note (MR Comment)", "templateKey": "note" }
+    ]
+  }
+}

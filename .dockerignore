@@ -1,0 +1,14 @@
+node_modules
+.next
+.next.orig
+.git
+.gitignore
+.temp
+.changeset
+.github
+.gitlab
+__tests__
+*.md
+!README.md
+logs
+*.log
